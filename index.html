@@ -261,7 +261,6 @@
 
     function dependencyNames(work, task) {
       const ids = Array.isArray(task.apres) ? task.apres : [];
-      if (!ids.length) return "Aucune dépendance";
       return ids.map((id) => {
         const dependency = work.taches.find((item) => item.id === id);
         return dependency ? dependency.nom : `Tâche ${id} (introuvable)`;
@@ -299,9 +298,12 @@
                     ${typeof edit.duree_jours === "number" ? 'min="0" step="0.5"' : ""}
                     data-field="duree_jours" data-task="${escapeHtml(task.id)}"
                     value="${escapeHtml(edit.duree_jours)}" aria-label="Durée de ${escapeHtml(task.nom)}">`;
-        const dependencies = dependencyNames(work, task).map((name) =>
-          `<span class="dependency">${escapeHtml(name)}</span>`
-        ).join("");
+        const dependencyList = dependencyNames(work, task);
+        const dependencies = dependencyList.length
+          ? dependencyList.map((name) =>
+              `<span class="dependency">${escapeHtml(name)}</span>`
+            ).join("")
+          : "Aucune dépendance";
         const subtasks = hasSubtasks
           ? `<div class="subtasks">${task.sous_taches.map((subtask) =>
               `<div class="subtask"><span>${escapeHtml(subtask.nom)}</span><strong>${escapeHtml(formatDays(Number(subtask.duree_jours)))}</strong></div>`

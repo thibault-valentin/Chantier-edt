@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b3b">
+  <title>Chantier Planner — Planification paysagère</title>
+  <style>
+    :root {
+      --green: #244b3b;
+      --green-2: #35664e;
+      --green-soft: #eaf1ec;
+      --ink: #1d2923;
+      --muted: #68756e;
+      --line: #dce4de;
+      --paper: #ffffff;
+      --canvas: #f3f6f3;
+      --sand: #f5f0e5;
+      --danger: #9c302b;
+      --shadow: 0 8px 26px rgba(27, 55, 39, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button, input, select { font: inherit; }
+    .topbar { background: var(--green); color: white; padding: 22px max(20px, calc((100% - 1180px)/2)); }
+    .topbar-inner { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; font-size: 22px; }
+    h1 { margin: 0; font-size: clamp(20px, 3vw, 27px); letter-spacing: -.5px; }
+    .subtitle { margin: 4px 0 0; color: #d6e4da; font-size: 13px; }
+    .status { font-size: 12px; color: #e2eee5; border: 1px solid rgba(255,255,255,.25); padding: 7px 11px; border-radius: 99px; white-space: nowrap; }
+    main { max-width: 1180px; margin: 28px auto 60px; padding: 0 20px; }
+    .intro { margin-bottom: 20px; }
+    .eyebrow { color: var(--green-2); text-transform: uppercase; font-weight: 750; letter-spacing: .1em; font-size: 11px; }
+    .intro h2 { font-size: clamp(22px, 3vw, 30px); margin: 6px 0; letter-spacing: -.7px; }
+    .intro p { color: var(--muted); margin: 0; font-size: 14px; }
+    .layout { display: grid; grid-template-columns: minmax(250px, 330px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .panel-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+    .panel-head h3 { margin: 0; font-size: 16px; }
+    .panel-head p { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+    .panel-body { padding: 18px 20px 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    label { color: #435149; font-size: 12px; font-weight: 650; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; min-width: 0; border: 1px solid #cfd9d2; border-radius: 9px;
+      padding: 10px 11px; color: var(--ink); background: #fff; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green-2); box-shadow: 0 0 0 3px rgba(53,102,78,.12); }
+    .section-label { color: var(--green-2); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; margin: 20px 0 10px; }
+    .section-label:first-child { margin-top: 0; }
+    .main-panel { min-width: 0; }
+    .toolbar { padding: 16px 20px; display: flex; gap: 12px; align-items: end; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .toolbar .field { flex: 1; max-width: 460px; margin: 0; }
+    .task-count { color: var(--muted); font-size: 12px; white-space: nowrap; padding-bottom: 10px; }
+    .tasks { padding: 4px 20px 18px; }
+    .task { padding: 16px 0; border-bottom: 1px solid #edf1ed; }
+    .task:last-child { border-bottom: 0; }
+    .task-top { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 11px; align-items: start; }
+    input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--green-2); cursor: pointer; }
+    .task-name { font-weight: 700; font-size: 14px; line-height: 1.4; }
+    .task-meta { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.5; }
+    .task-edit { display: grid; grid-template-columns: 105px 92px; gap: 8px; }
+    .compact-field { display: flex; flex-direction: column; gap: 4px; }
+    .compact-field label { font-size: 10px; color: var(--muted); }
+    .compact-field input { padding: 8px 7px !important; font-size: 12px; }
+    .task-edit { grid-template-columns: 90px 78px 105px 92px; }
+    .quote-field { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+    .quote-field input { width: 100%; }
+    .quote-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .action-btn { border: 0; color: white; background: var(--green-2); padding: 10px 13px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .action-btn.secondary { color: var(--green); background: var(--green-soft); border: 1px solid var(--line); }
+    .quote-help { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 8px 0 0; }
+    .quote-line-total { color: var(--green-2); font-size: 10px; font-weight: 750; margin-top: 2px; }
+    #quote-print { display: none; }
+    .subtasks { margin: 11px 0 0 33px; padding: 9px 12px; background: #f7f9f7; border-radius: 9px; }
+    .subtask { display: flex; justify-content: space-between; gap: 12px; color: #536159; font-size: 12px; padding: 3px 0; }
+    .subtask strong { color: #34443a; white-space: nowrap; font-weight: 650; }
+    .comment { margin: 10px 0 0 33px; color: #7a6743; background: var(--sand); padding: 8px 10px; border-radius: 8px; font-size: 11px; }
+    .task.is-off { opacity: .48; }
+    .task.is-off .task-name { text-decoration: line-through; }
+    .dependency { display: inline-flex; gap: 4px; align-items: center; background: var(--green-soft); color: var(--green); border-radius: 5px; padding: 2px 6px; margin: 2px 3px 0 0; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px 20px; }
+    .summary-card { background: #f4f7f4; border: 1px solid #e4ebe5; border-radius: 12px; padding: 14px 15px; }
+    .summary-card span { color: var(--muted); display: block; font-size: 11px; }
+    .summary-card strong { display: block; font-size: 23px; letter-spacing: -.5px; margin-top: 3px; color: var(--green); }
+    .summary-card small { color: var(--muted); font-size: 10px; }
+    .empty, .error { padding: 24px; margin: 18px 20px; border-radius: 10px; font-size: 13px; }
+    .empty { color: var(--muted); background: #f7f9f7; }
+    .error { color: var(--danger); background: #fff0ef; border: 1px solid #f1cbc8; white-space: pre-wrap; }
+    .footer-note { color: var(--muted); text-align: center; font-size: 11px; margin-top: 18px; }
+    .print-btn { border: 1px solid rgba(255,255,255,.4); color: white; background: transparent; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .print-btn:hover { background: rgba(255,255,255,.1); }
+    @media (max-width: 800px) {
+      main { margin-top: 20px; }
+      .layout { grid-template-columns: 1fr; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .toolbar .field { max-width: none; }
+      .task-count { padding: 0; }
+    }
+    @media (max-width: 520px) {
+      .topbar { padding: 16px; }
+      .topbar-inner { align-items: flex-start; }
+      .status { display: none; }
+      main { padding: 0 12px; }
+      .panel-head, .panel-body { padding-left: 15px; padding-right: 15px; }
+      .toolbar { padding: 14px 15px; }
+      .tasks { padding-left: 15px; padding-right: 15px; }
+      .summary { padding-left: 15px; padding-right: 15px; }
+      .task-top { grid-template-columns: 21px minmax(0,1fr); }
+      .task-edit { grid-column: 2; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 8px; }
+      .subtasks, .comment { margin-left: 31px; }
+      .summary-card strong { font-size: 20px; }
+    }
+    @media print {
+      body { background: white; }
+      .topbar { background: white; color: var(--ink); border-bottom: 2px solid var(--green); padding: 10px 0; }
+      .subtitle, .status, .print-btn, .intro p { color: var(--muted); }
+      main { max-width: none; margin: 12px 0; padding: 0; }
+      .layout { display: block; }
+      .panel { box-shadow: none; margin-bottom: 12px; break-inside: avoid; }
+      .panel-body input, .toolbar select { border: 0; padding-left: 0; }
+      .task { break-inside: avoid; }
+      body.print-quote * { visibility: hidden !important; }
+      body.print-quote #quote-print, body.print-quote #quote-print * { visibility: visible !important; }
+      body.print-quote #quote-print { display: block !important; position: absolute; inset: 0; width: 100%; padding: 12mm; color: #1d2923; background: white; }
+      body.print-quote #quote-print h2 { margin: 0 0 6px; color: #244b3b; }
+      body.print-quote #quote-print table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 11px; }
+      body.print-quote #quote-print th, body.print-quote #quote-print td { border: 1px solid #dce4de; padding: 8px; text-align: left; }
+      body.print-quote #quote-print th { background: #eaf1ec !important; print-color-adjust: exact; }
+      body.print-quote #quote-print .quote-totals { width: 280px; margin: 18px 0 0 auto; }
+      body.print-quote #quote-print .quote-totals div { display: flex; justify-content: space-between; padding: 5px 0; }
+      body.print-quote #quote-print .quote-grand { font-size: 16px; font-weight: 800; border-top: 2px solid #244b3b; margin-top: 5px; padding-top: 9px !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🌿</div>
+        <div>
+          <h1>Chantier Planner</h1>
+          <p class="subtitle">Planification de chantiers paysagers</p>
+        </div>
+      </div>
+      <button class="print-btn" type="button" onclick="window.print()">Imprimer le planning</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Espace professionnel</div>
+      <h2>Préparer un chantier</h2>
+      <p>Sélectionnez un chantier, renseignez les coordonnées et ajustez votre préparation.</p>
+    </section>
+
+    <div id="load-error" class="error" role="alert" hidden></div>
+
+    <div class="layout" id="app" hidden>
+      <aside class="panel">
+        <div class="panel-head">
+          <h3>Informations du chantier</h3>
+          <p>Les informations saisies servent à identifier votre document.</p>
+        </div>
+        <div class="panel-body">
+          <div class="section-label">Entreprise</div>
+          <div class="field">
+            <label for="company-name">Nom de l'entreprise</label>
+            <input id="company-name" type="text" placeholder="Nom de l'entreprise">
+          </div>
+          <div class="field">
+            <label for="company-contact">Contact / responsable</label>
+            <input id="company-contact" type="text" placeholder="Nom du responsable">
+          </div>
+          <div class="field">
+            <label for="company-phone">Téléphone</label>
+            <input id="company-phone" type="text" placeholder="Téléphone">
+          </div>
+
+          <div class="section-label">Client</div>
+          <div class="field">
+            <label for="client-name">Nom du client</label>
+            <input id="client-name" type="text" placeholder="Nom du client">
+          </div>
+          <div class="field">
+            <label for="client-address">Adresse du chantier</label>
+            <input id="client-address" type="text" placeholder="Adresse du chantier">
+          </div>
+          <div class="field">
+            <label for="client-contact">Contact client</label>
+            <input id="client-contact" type="text" placeholder="Téléphone ou e-mail">
+          </div>
+          <div class="section-label">Devis</div>
+          <div class="field">
+            <label for="quote-date">Date du devis</label>
+            <input id="quote-date" type="date">
+          </div>
+          <div class="field">
+            <label for="quote-tva">TVA (%)</label>
+            <input id="quote-tva" type="number" min="0" max="100" step="0.1" value="20">
+          </div>
+          <p class="quote-help">Chaque tâche possède un prix moyen HT indicatif. Saisissez la quantité dans l’unité affichée (m², ml, arbre, etc.) : le total de la ligne est calculé automatiquement. Vous pouvez modifier les prix avant impression.</p>
+          <div class="quote-actions">
+            <button class="action-btn" type="button" id="generate-quote">Générer / imprimer le devis PDF</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel main-panel">
+        <div class="toolbar">
+          <div class="field">
+            <label for="work-select">Type de chantier</label>
+            <select id="work-select"></select>
+          </div>
+          <div class="task-count" id="task-count" aria-live="polite"></div>
+        </div>
+        <div id="task-area" class="tasks"></div>
+        <div id="task-empty" class="empty" hidden>Aucune tâche n'est disponible pour ce chantier.</div>
+        <div class="summary">
+          <div class="summary-card">
+            <span>Durée totale sélectionnée</span>
+            <strong id="total-duration">—</strong>
+            <small id="duration-note">En jours de travail</small>
+          </div>
+          <div class="summary-card">
+            <span>Tâches à réaliser</span>
+            <strong id="selected-count">—</strong>
+            <small id="selected-note">Tâches cochées</small>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section id="quote-print" aria-label="Devis imprimable"></section>
+    <p class="footer-note">Les durées et les effectifs proviennent du fichier de données du projet. Pensez à vérifier les informations avant validation.</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const state = {
+      chantiers: [],
+      currentId: null,
+      edits: Object.create(null),
+      selected: Object.create(null),
+      quoteLines: Object.create(null)
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const app = byId("app");
+    const errorBox = byId("load-error");
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    function showError(message) {
+      errorBox.hidden = false;
+      errorBox.textContent = message;
+      app.hidden = true;
+    }
+
+    function getCurrentWork() {
+      return state.chantiers.find((work) => work.id === state.currentId);
+    }
+
+    function getTaskKey(work, task) {
+      return `${work.id}::${task.id}`;
+    }
+
+    function getQuoteLine(work, task) {
+      const key = getTaskKey(work, task);
+      return state.quoteLines[key] || {
+        quantite: 1,
+        prix_unitaire_ht: task.prix_moyen_ht ?? ""
+      };
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value);
+    }
+
+    function getTaskEdit(work, task) {
+      return state.edits[getTaskKey(work, task)] || {
+        duree_jours: task.duree_jours,
+        effectif: task.effectif
+      };
+    }
+
+    function taskDuration(task, work) {
+      const edit = getTaskEdit(work, task);
+      if (Array.isArray(task.sous_taches) && task.sous_taches.length) {
+        return task.sous_taches.reduce((sum, subtask) => {
+          const value = Number(subtask.duree_jours);
+          return sum + (Number.isFinite(value) ? value : 0);
+        }, 0);
+      }
+      return typeof edit.duree_jours === "number" && Number.isFinite(edit.duree_jours)
+        ? edit.duree_jours : null;
+    }
+
+    function formatDays(value) {
+      if (value === null || !Number.isFinite(value)) return "Non chiffrée";
+      return `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(value)} j`;
+    }
+
+    function dependencyNames(work, task) {
+      const ids = Array.isArray(task.apres) ? task.apres : [];
+      return ids.map((id) => {
+        const dependency = work.taches.find((item) => item.id === id);
+        return dependency ? dependency.nom : `Tâche ${id} (introuvable)`;
+      });
+    }
+
+    function renderWorkOptions() {
+      const select = byId("work-select");
+      select.innerHTML = state.chantiers.map((work) =>
+        `<option value="${escapeHtml(work.id)}">${escapeHtml(work.nom)}</option>`
+      ).join("");
+      select.value = state.currentId;
+    }
+
+    function renderTasks() {
+      const work = getCurrentWork();
+      const area = byId("task-area");
+      if (!work || !Array.isArray(work.taches) || work.taches.length === 0) {
+        area.innerHTML = "";
+        byId("task-empty").hidden = false;
+        updateSummary();
+        return;
+      }
+      byId("task-empty").hidden = true;
+
+      area.innerHTML = work.taches.map((task) => {
+        const key = getTaskKey(work, task);
+        const edit = getTaskEdit(work, task);
+        const checked = state.selected[key] !== false;
+        const hasSubtasks = Array.isArray(task.sous_taches) && task.sous_taches.length > 0;
+        const duration = taskDuration(task, work);
+        const durationControl = hasSubtasks
+          ? `<input type="text" value="${escapeHtml(formatDays(duration))}" aria-label="Durée calculée" disabled>`
+          : `<input type="${typeof edit.duree_jours === "number" ? "number" : "text"}"
+                    ${typeof edit.duree_jours === "number" ? 'min="0" step="0.5"' : ""}
+                    data-field="duree_jours" data-task="${escapeHtml(task.id)}"
+                    value="${escapeHtml(edit.duree_jours)}" aria-label="Durée de ${escapeHtml(task.nom)}">`;
+        const dependencyList = dependencyNames(work, task);
+        const dependencies = dependencyList.length
+          ? dependencyList.map((name) =>
+              `<span class="dependency">${escapeHtml(name)}</span>`
+            ).join("")
+          : "Aucune dépendance";
+        const subtasks = hasSubtasks
+          ? `<div class="subtasks">${task.sous_taches.map((subtask) =>
+              `<div class="subtask"><span>${escapeHtml(subtask.nom)}</span><strong>${escapeHtml(formatDays(Number(subtask.duree_jours)))}</strong></div>`
+            ).join("")}</div>`
+          : "";
+        const taskNotes = [task.commentaire, task.commentaire_tarif].filter(Boolean).join(" ");
+        const comment = taskNotes
+          ? `<div class="comment">${escapeHtml(taskNotes)}</div>` : "";
+
+        return `<article class="task ${checked ? "" : "is-off"}" data-task-card="${escapeHtml(task.id)}">
+          <div class="task-top">
+            <input type="checkbox" data-action="toggle" data-task="${escapeHtml(task.id)}"
+                   aria-label="Inclure ${escapeHtml(task.nom)} dans le chantier" ${checked ? "checked" : ""}>
+            <div>
+              <div class="task-name">${escapeHtml(task.nom)}</div>
+              <div class="task-meta">Dépendance(s) : ${dependencies}</div>
+            </div>
+            <div class="task-edit">
+              <div class="compact-field">
+                <label>Durée (jours)</label>
+                ${durationControl}
+              </div>
+              <div class="compact-field">
+                <label>Effectif</label>
+                <input type="number" min="0" step="1" data-field="effectif"
+                       data-task="${escapeHtml(task.id)}" value="${escapeHtml(edit.effectif)}"
+                       aria-label="Effectif pour ${escapeHtml(task.nom)}">
+              </div>
+              <div class="compact-field">
+                <label>Quantité (${escapeHtml(task.unite || "unité")})</label>
+                <input type="number" min="0" step="0.01" data-quote-field="quantite" data-task="${escapeHtml(task.id)}"
+                       value="${escapeHtml(getQuoteLine(work, task).quantite)}" aria-label="Quantité en ${escapeHtml(task.unite || "unité")} pour ${escapeHtml(task.nom)}">
+              </div>
+              <div class="compact-field">
+                <label>Prix unitaire HT (€)</label>
+                <input type="number" min="0" step="0.01" data-quote-field="prix_unitaire_ht" data-task="${escapeHtml(task.id)}"
+                       value="${escapeHtml(getQuoteLine(work, task).prix_unitaire_ht)}" aria-label="Prix unitaire HT pour ${escapeHtml(task.nom)}">
+                <small class="quote-help">Référence : ${money(Number(task.prix_moyen_ht || 0))} HT / ${escapeHtml(task.unite || "unité")}</small>
+                <small class="quote-line-total" data-quote-total="${escapeHtml(task.id)}">Total : ${money(Number(getQuoteLine(work, task).quantite) * Number(getQuoteLine(work, task).prix_unitaire_ht || 0))} HT</small>
+              </div>
+            </div>
+          </div>
+          ${subtasks}
+          ${comment}
+        </article>`;
+      }).join("");
+
+      byId("task-count").textContent = `${work.taches.length} tâche(s) dans la bibliothèque`;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const work = getCurrentWork();
+      if (!work) return;
+      let total = 0;
+      let selectedCount = 0;
+      let unknownCount = 0;
+
+      work.taches.forEach((task) => {
+        const key = getTaskKey(work, task);
+        if (state.selected[key] === false) return;
+        selectedCount += 1;
+        const duration = taskDuration(task, work);
+        if (duration === null) unknownCount += 1;
+        else total += duration;
+      });
+
+      byId("total-duration").textContent = formatDays(total);
+      byId("duration-note").textContent = unknownCount
+        ? `${unknownCount} tâche(s) sélectionnée(s) sans durée numérique incluse dans le total`
+        : "En jours de travail";
+      byId("selected-count").textContent = String(selectedCount);
+      byId("selected-note").textContent = `sur ${work.taches.length} tâche(s)`;
+    }
+
+
+    function updateQuoteLinePreview(target) {
+      if (!target || !target.dataset.task || !target.dataset.quoteField) return;
+      const card = target.closest("[data-task-card]");
+      if (!card) return;
+      const quantityInput = card.querySelector('[data-quote-field="quantite"]');
+      const priceInput = card.querySelector('[data-quote-field="prix_unitaire_ht"]');
+      const output = card.querySelector(`[data-quote-total="${CSS.escape(target.dataset.task)}"]`);
+      if (!quantityInput || !priceInput || !output) return;
+      const quantity = Number(quantityInput.value || 0);
+      const price = Number(priceInput.value || 0);
+      output.textContent = `Total : ${money(quantity * price)} HT`;
+    }
+
+    function handleTaskChange(event) {
+      const target = event.target;
+      const work = getCurrentWork();
+      if (!work || !target.dataset.task) return;
+      const task = work.taches.find((item) => item.id === target.dataset.task);
+      if (!task) return;
+      const key = getTaskKey(work, task);
+
+      if (target.dataset.quoteField) {
+        const field = target.dataset.quoteField;
+        const value = target.value === "" ? "" : Number(target.value);
+        if (value !== "" && (!Number.isFinite(value) || value < 0)) {
+          target.setCustomValidity("Saisissez une valeur positive ou nulle.");
+          target.reportValidity();
+          return;
+        }
+        target.setCustomValidity("");
+        const current = getQuoteLine(work, task);
+        state.quoteLines[key] = { ...current, [field]: value };
+        return;
+      }
+
+      if (target.dataset.action === "toggle") {
+        state.selected[key] = target.checked;
+        const card = target.closest("[data-task-card]");
+        if (card) card.classList.toggle("is-off", !target.checked);
+        updateSummary();
+        return;
+      }
+
+      const field = target.dataset.field;
+      if (!field) return;
+      const current = getTaskEdit(work, task);
+      const next = { ...current };
+      if (field === "duree_jours") {
+        if (target.type === "number") {
+          const value = target.value === "" ? "" : Number(target.value);
+          if (value !== "" && (!Number.isFinite(value) || value < 0 || !Number.isInteger(value * 2))) {
+            target.setCustomValidity("Saisissez une durée positive par pas de 0,5 jour.");
+            target.reportValidity();
+            return;
+          }
+          target.setCustomValidity("");
+          next.duree_jours = value === "" ? "" : value;
+        } else {
+          next.duree_jours = target.value;
+        }
+      } else if (field === "effectif") {
+        const value = target.value === "" ? "" : Number(target.value);
+        if (value !== "" && (!Number.isInteger(value) || value < 0)) {
+          target.setCustomValidity("Saisissez un effectif entier positif ou nul.");
+          target.reportValidity();
+          return;
+        }
+        target.setCustomValidity("");
+        next.effectif = value;
+      }
+      state.edits[key] = next;
+      updateSummary();
+    }
+
+
+    function generateQuote() {
+      const work = getCurrentWork();
+      if (!work) return;
+      const lines = work.taches.filter((task) => {
+        const key = getTaskKey(work, task);
+        const line = getQuoteLine(work, task);
+        return state.selected[key] !== false && line.prix_unitaire_ht !== "" && Number(line.quantite) > 0;
+      }).map((task) => {
+        const line = getQuoteLine(work, task);
+        const quantity = Number(line.quantite);
+        const unit = Number(line.prix_unitaire_ht);
+        return { nom: task.nom, quantite: quantity, unite: task.unite || "unité", prix: unit, total: quantity * unit };
+      });
+      if (!lines.length) {
+        alert("Aucune prestation chiffrée. Cochez les prestations à inclure puis renseignez leur quantité et leur prix unitaire HT.");
+        return;
+      }
+      const subtotal = lines.reduce((sum, line) => sum + line.total, 0);
+      const tvaRate = Number(byId("quote-tva").value || 0);
+      if (!Number.isFinite(tvaRate) || tvaRate < 0 || tvaRate > 100) {
+        alert("Saisissez un taux de TVA compris entre 0 et 100 %.");
+        return;
+      }
+      const tva = subtotal * tvaRate / 100;
+      const dateValue = byId("quote-date").value;
+      const dateText = dateValue ? new Date(`${dateValue}T12:00:00`).toLocaleDateString("fr-FR") : new Date().toLocaleDateString("fr-FR");
+      const company = byId("company-name").value.trim();
+      const client = byId("client-name").value.trim();
+      const rows = lines.map((line) => `<tr><td>${escapeHtml(line.nom)}</td><td>${escapeHtml(line.quantite)}</td><td>${escapeHtml(line.unite)}</td><td>${money(line.prix)}</td><td>${money(line.total)}</td></tr>`).join("");
+      byId("quote-print").innerHTML = `
+        <h2>DEVIS</h2>
+        <p><strong>${escapeHtml(company || "Entreprise")}</strong><br>${escapeHtml(byId("company-contact").value)}<br>${escapeHtml(byId("company-phone").value)}</p>
+        <p><strong>Client :</strong> ${escapeHtml(client || "À compléter")}<br><strong>Adresse du chantier :</strong> ${escapeHtml(byId("client-address").value)}<br><strong>Contact :</strong> ${escapeHtml(byId("client-contact").value)}</p>
+        <p><strong>Date :</strong> ${escapeHtml(dateText)}<br><strong>Objet :</strong> ${escapeHtml(work.nom)}</p>
+        <table><thead><tr><th>Prestation</th><th>Quantité</th><th>Unité</th><th>Prix unitaire HT</th><th>Total HT</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="quote-totals"><div><span>Total HT</span><strong>${money(subtotal)}</strong></div><div><span>TVA (${escapeHtml(tvaRate)} %)</span><strong>${money(tva)}</strong></div><div class="quote-grand"><span>Total TTC</span><strong>${money(subtotal + tva)}</strong></div></div>
+        <p style="margin-top:32px;font-size:10px;color:#68756e">Prix unitaires indicatifs HT issus de la bibliothèque de prix du logiciel. Ils sont à vérifier et à ajuster selon les fournitures, l’accès, les métrés et les conditions réelles du chantier avant acceptation.</p>
+        <p style="margin-top:38px">Bon pour accord, date et signature du client :</p>`;
+      document.body.classList.add("print-quote");
+      window.print();
+      document.body.classList.remove("print-quote");
+    }
+
+    function parseJsonError(error) {
+      const message = error && error.message ? error.message : String(error);
+      const position = message.match(/position\s+(\d+)/i);
+      if (position) {
+        const source = window.__jsonSource || "";
+        const before = source.slice(0, Number(position[1]));
+        const line = before.split("\n").length;
+        return `Le fichier chantiers.json contient une erreur de syntaxe (ligne approximative ${line}).\nDétail : ${message}`;
+      }
+      return `Le fichier chantiers.json n'est pas un JSON valide.\nDétail : ${message}`;
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch("chantiers.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Impossible de charger chantiers.json (HTTP ${response.status}). Vérifiez que le fichier est bien publié au même emplacement que index.html.`);
+        }
+        const source = await response.text();
+        window.__jsonSource = source;
+        let data;
+        try {
+          data = JSON.parse(source);
+        } catch (error) {
+          throw new Error(parseJsonError(error));
+        }
+        if (!data || !Array.isArray(data.chantiers)) {
+          throw new Error('Le fichier chantiers.json doit contenir une liste "chantiers" sous forme de tableau.');
+        }
+        for (const [index, work] of data.chantiers.entries()) {
+          if (!work || !work.id || !work.nom || !Array.isArray(work.taches)) {
+            throw new Error(`Structure incorrecte pour le chantier à la position ${index + 1} : les champs id, nom et taches sont nécessaires.`);
+          }
+          for (const [taskIndex, task] of work.taches.entries()) {
+            if (!task || !task.id || !task.nom || !Array.isArray(task.apres)) {
+              throw new Error(`Structure incorrecte pour une tâche du chantier "${work.nom}" (position ${taskIndex + 1}). Vérifiez id, nom et apres.`);
+            }
+          }
+        }
+        state.chantiers = data.chantiers;
+        state.currentId = state.chantiers[0]?.id ?? null;
+        if (!state.currentId) throw new Error("Le fichier chantiers.json ne contient aucun chantier.");
+        app.hidden = false;
+        errorBox.hidden = true;
+        renderWorkOptions();
+        renderTasks();
+      } catch (error) {
+        showError(error.message || "Une erreur inconnue empêche le chargement des chantiers.");
+      }
+    }
+
+    byId("work-select").addEventListener("change", (event) => {
+      state.currentId = event.target.value;
+      renderTasks();
+    });
+    byId("task-area").addEventListener("change", handleTaskChange);
+    byId("task-area").addEventListener("input", (event) => updateQuoteLinePreview(event.target));
+    byId("generate-quote").addEventListener("click", generateQuote);
+    byId("quote-date").value = new Date().toISOString().slice(0, 10);
+    loadData();
+  </script>
+</body>
+</html>

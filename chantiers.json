@@ -1,4 +1,5 @@
 {
+  "note_tarifs": "Prix moyens indicatifs en euros HT, renseignés pour toutes les tâches. Ils servent de base de devis et doivent être ajustés selon les fournitures, les quantités, les accès, la région et les conditions réelles du chantier.",
   "chantiers": [
     {
       "id": "creation-massif-paysager",
@@ -10,7 +11,10 @@
           "duree_jours": 0.5,
           "effectif": 2,
           "materiel": "Débroussailleuse, râteau, brouette",
-          "apres": []
+          "apres": [],
+          "prix_moyen_ht": 3.0,
+          "unite": "m²",
+          "commentaire_tarif": "Nettoyage courant et préparation légère, hors évacuation exceptionnelle."
         },
         {
           "id": "tache-2",
@@ -20,7 +24,10 @@
           "materiel": "Binette, bêche, motoculteur",
           "apres": [
             "tache-1"
-          ]
+          ],
+          "prix_moyen_ht": 4.0,
+          "unite": "m²",
+          "commentaire_tarif": "Désherbage et préparation superficielle du sol."
         },
         {
           "id": "tache-3",
@@ -30,7 +37,10 @@
           "materiel": "Compost, pelle, râteau",
           "apres": [
             "tache-2"
-          ]
+          ],
+          "prix_moyen_ht": 5.0,
+          "unite": "m²",
+          "commentaire_tarif": "Travail du sol et amendement courant, amendement standard compris."
         },
         {
           "id": "tache-4",
@@ -40,7 +50,10 @@
           "materiel": "Cordeau, piquets, mètre",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 2.0,
+          "unite": "m²",
+          "commentaire_tarif": "Implantation et traçage du massif."
         },
         {
           "id": "tache-5",
@@ -50,7 +63,10 @@
           "materiel": "Pelle, transplantoir, arrosoir",
           "apres": [
             "tache-4"
-          ]
+          ],
+          "prix_moyen_ht": 12.0,
+          "unite": "m²",
+          "commentaire_tarif": "Main-d’œuvre de plantation ; végétaux spécifiques à chiffrer selon le choix."
         },
         {
           "id": "tache-6",
@@ -60,7 +76,10 @@
           "materiel": "BRF, brouette, râteau",
           "apres": [
             "tache-5"
-          ]
+          ],
+          "prix_moyen_ht": 6.0,
+          "unite": "m²",
+          "commentaire_tarif": "Mise en place du paillage ; matériau à préciser selon le type retenu."
         },
         {
           "id": "tache-7",
@@ -70,7 +89,10 @@
           "materiel": "Tuyau, balai",
           "apres": [
             "tache-6"
-          ]
+          ],
+          "prix_moyen_ht": 1.5,
+          "unite": "m²",
+          "commentaire_tarif": "Arrosage de mise en place et nettoyage final."
         }
       ]
     },
@@ -84,7 +106,10 @@
           "duree_jours": 0.5,
           "effectif": 2,
           "materiel": "Râteau, brouette",
-          "apres": []
+          "apres": [],
+          "prix_moyen_ht": 0.75,
+          "unite": "m²",
+          "commentaire_tarif": "Nettoyage courant de la surface avant préparation."
         },
         {
           "id": "tache-2",
@@ -94,7 +119,10 @@
           "materiel": "Motoculteur, râteau, pelle",
           "apres": [
             "tache-1"
-          ]
+          ],
+          "prix_moyen_ht": 2.5,
+          "unite": "m²",
+          "commentaire_tarif": "Préparation et nivellement courant, hors gros terrassement."
         },
         {
           "id": "tache-3",
@@ -104,7 +132,10 @@
           "materiel": "Mini-pelle, brouette",
           "apres": [
             "tache-2"
-          ]
+          ],
+          "prix_moyen_ht": 55.0,
+          "unite": "m³",
+          "commentaire_tarif": "Apport de terre végétale ; transport et épaisseur à confirmer."
         },
         {
           "id": "tache-4",
@@ -114,7 +145,10 @@
           "materiel": "Râteau, rouleau",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 0.75,
+          "unite": "m²",
+          "commentaire_tarif": "Affinage et réglage de la couche superficielle."
         },
         {
           "id": "tache-5",
@@ -124,7 +158,10 @@
           "materiel": "Semences, épandeur",
           "apres": [
             "tache-4"
-          ]
+          ],
+          "prix_moyen_ht": 2.0,
+          "unite": "m²",
+          "commentaire_tarif": "Semis de gazon, semences standard comprises."
         },
         {
           "id": "tache-6",
@@ -134,7 +171,10 @@
           "materiel": "Rouleau à gazon",
           "apres": [
             "tache-5"
-          ]
+          ],
+          "prix_moyen_ht": 0.5,
+          "unite": "m²",
+          "commentaire_tarif": "Roulage après semis."
         },
         {
           "id": "tache-7",
@@ -144,7 +184,10 @@
           "materiel": "Tuyau d'arrosage",
           "apres": [
             "tache-6"
-          ]
+          ],
+          "prix_moyen_ht": 0.5,
+          "unite": "m²",
+          "commentaire_tarif": "Arrosage initial et nettoyage."
         }
       ]
     },
@@ -158,7 +201,10 @@
           "duree_jours": 0.5,
           "effectif": 2,
           "materiel": "Mètre, cordeau, piquets",
-          "apres": []
+          "apres": [],
+          "prix_moyen_ht": 3.0,
+          "unite": "m²",
+          "commentaire_tarif": "Implantation et traçage de la terrasse."
         },
         {
           "id": "tache-2",
@@ -168,7 +214,10 @@
           "materiel": "Pelle, râteau, plaque vibrante",
           "apres": [
             "tache-1"
-          ]
+          ],
+          "prix_moyen_ht": 8.0,
+          "unite": "m²",
+          "commentaire_tarif": "Préparation courante du terrain, hors évacuation importante."
         },
         {
           "id": "tache-3",
@@ -178,7 +227,10 @@
           "materiel": "Niveau, béton, pelle",
           "apres": [
             "tache-2"
-          ]
+          ],
+          "prix_moyen_ht": 12.0,
+          "unite": "m²",
+          "commentaire_tarif": "Mise en place des plots et réglage ; quantité selon entraxes."
         },
         {
           "id": "tache-4",
@@ -188,7 +240,10 @@
           "materiel": "Visseuse, niveau, scie",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 18.0,
+          "unite": "m²",
+          "commentaire_tarif": "Pose des lambourdes ; sections et fixations à confirmer."
         },
         {
           "id": "tache-5",
@@ -198,7 +253,10 @@
           "materiel": "Visseuse, scie circulaire",
           "apres": [
             "tache-4"
-          ]
+          ],
+          "prix_moyen_ht": 65.0,
+          "unite": "m²",
+          "commentaire_tarif": "Pose des lames ; essence et fourniture du bois à confirmer."
         },
         {
           "id": "tache-6",
@@ -208,7 +266,10 @@
           "materiel": "Scie, visseuse, balai",
           "apres": [
             "tache-5"
-          ]
+          ],
+          "prix_moyen_ht": 5.0,
+          "unite": "m²",
+          "commentaire_tarif": "Finitions et nettoyage."
         }
       ]
     },
@@ -222,7 +283,10 @@
           "duree_jours": 0.5,
           "effectif": 2,
           "materiel": "Cordeau, piquets, mètre",
-          "apres": []
+          "apres": [],
+          "prix_moyen_ht": 2.5,
+          "unite": "m²",
+          "commentaire_tarif": "Implantation et traçage de l’allée."
         },
         {
           "id": "tache-2",
@@ -232,7 +296,10 @@
           "materiel": "Mini-pelle, pelle",
           "apres": [
             "tache-1"
-          ]
+          ],
+          "prix_moyen_ht": 12.0,
+          "unite": "m²",
+          "commentaire_tarif": "Décaissement courant ; profondeur et nature du sol à confirmer."
         },
         {
           "id": "tache-3",
@@ -242,7 +309,10 @@
           "materiel": "Brouette, camion",
           "apres": [
             "tache-2"
-          ]
+          ],
+          "prix_moyen_ht": 18.0,
+          "unite": "m³",
+          "commentaire_tarif": "Chargement et évacuation des déblais, selon accès et distance."
         },
         {
           "id": "tache-4",
@@ -252,7 +322,10 @@
           "materiel": "Cutter, agrafes",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 3.0,
+          "unite": "m²",
+          "commentaire_tarif": "Fourniture et pose du géotextile standard."
         },
         {
           "id": "tache-5",
@@ -262,7 +335,10 @@
           "materiel": "Grave, plaque vibrante, râteau",
           "apres": [
             "tache-4"
-          ]
+          ],
+          "prix_moyen_ht": 18.0,
+          "unite": "m²",
+          "commentaire_tarif": "Fondation en grave et compactage, épaisseur courante."
         },
         {
           "id": "tache-6",
@@ -272,7 +348,10 @@
           "materiel": "Sable, règle, niveau",
           "apres": [
             "tache-5"
-          ]
+          ],
+          "prix_moyen_ht": 7.0,
+          "unite": "m²",
+          "commentaire_tarif": "Lit de pose réglé."
         },
         {
           "id": "tache-7",
@@ -282,7 +361,10 @@
           "materiel": "Maillet, disqueuse, niveau",
           "apres": [
             "tache-6"
-          ]
+          ],
+          "prix_moyen_ht": 30.0,
+          "unite": "m²",
+          "commentaire_tarif": "Pose des pavés ; pavés eux-mêmes à chiffrer selon modèle."
         },
         {
           "id": "tache-8",
@@ -292,7 +374,10 @@
           "materiel": "Sable à joints, balai",
           "apres": [
             "tache-7"
-          ]
+          ],
+          "prix_moyen_ht": 5.0,
+          "unite": "m²",
+          "commentaire_tarif": "Joints et nettoyage final."
         }
       ]
     },
@@ -306,7 +391,10 @@
           "duree_jours": 0.5,
           "effectif": 2,
           "materiel": "Cordeau, mètre, piquets",
-          "apres": []
+          "apres": [],
+          "prix_moyen_ht": 2.0,
+          "unite": "ml",
+          "commentaire_tarif": "Implantation et traçage de la clôture."
         },
         {
           "id": "tache-2",
@@ -316,7 +404,10 @@
           "materiel": "Tarière, pelle",
           "apres": [
             "tache-1"
-          ]
+          ],
+          "prix_moyen_ht": 10.0,
+          "unite": "ml",
+          "commentaire_tarif": "Réalisation des trous et préparation des ancrages, entraxe standard."
         },
         {
           "id": "tache-3",
@@ -326,7 +417,10 @@
           "materiel": "Bétonnière, béton, niveau",
           "apres": [
             "tache-2"
-          ]
+          ],
+          "prix_moyen_ht": 12.0,
+          "unite": "ml",
+          "commentaire_tarif": "Scellement des poteaux, béton standard compris."
         },
         {
           "id": "tache-4",
@@ -336,7 +430,10 @@
           "materiel": "Aucun",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 0.0,
+          "unite": "forfait",
+          "commentaire_tarif": "Temps de prise du béton : délai technique non facturé séparément."
         },
         {
           "id": "tache-5",
@@ -346,7 +443,10 @@
           "materiel": "Pince, clés, niveau",
           "apres": [
             "tache-4"
-          ]
+          ],
+          "prix_moyen_ht": 25.0,
+          "unite": "ml",
+          "commentaire_tarif": "Pose des panneaux rigides ; panneaux à chiffrer selon hauteur et gamme."
         },
         {
           "id": "tache-6",
@@ -356,7 +456,10 @@
           "materiel": "Visserie, outils manuels",
           "apres": [
             "tache-5"
-          ]
+          ],
+          "prix_moyen_ht": 5.0,
+          "unite": "ml",
+          "commentaire_tarif": "Accessoires et finitions courantes."
         },
         {
           "id": "tache-7",
@@ -366,7 +469,10 @@
           "materiel": "Balai, brouette",
           "apres": [
             "tache-6"
-          ]
+          ],
+          "prix_moyen_ht": 2.0,
+          "unite": "ml",
+          "commentaire_tarif": "Nettoyage et repli du chantier."
         }
       ]
     },
@@ -380,7 +486,10 @@
           "duree_jours": 0.5,
           "effectif": 2,
           "materiel": "Cordeau, piquets, mètre",
-          "apres": []
+          "apres": [],
+          "prix_moyen_ht": 2.0,
+          "unite": "unité",
+          "commentaire_tarif": "Implantation et repérage par sujet."
         },
         {
           "id": "tache-2",
@@ -390,7 +499,10 @@
           "materiel": "Mini-pelle, pelle",
           "apres": [
             "tache-1"
-          ]
+          ],
+          "prix_moyen_ht": 18.0,
+          "unite": "unité",
+          "commentaire_tarif": "Ouverture d’une fosse courante ; taille de fosse et accès à confirmer."
         },
         {
           "id": "tache-3",
@@ -400,7 +512,10 @@
           "materiel": "Compost, pelle",
           "apres": [
             "tache-2"
-          ]
+          ],
+          "prix_moyen_ht": 5.0,
+          "unite": "unité",
+          "commentaire_tarif": "Amendement courant par sujet."
         },
         {
           "id": "tache-4",
@@ -410,7 +525,10 @@
           "materiel": "Mini-pelle, sangles",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 35.0,
+          "unite": "arbre",
+          "commentaire_tarif": "Mise en place d’un arbre ; arbre et manutention exceptionnelle non compris."
         },
         {
           "id": "tache-5",
@@ -420,7 +538,10 @@
           "materiel": "Pelle, transplantoir",
           "apres": [
             "tache-3"
-          ]
+          ],
+          "prix_moyen_ht": 12.0,
+          "unite": "arbuste",
+          "commentaire_tarif": "Plantation d’un arbuste ; végétal non compris."
         },
         {
           "id": "tache-6",
@@ -430,7 +551,10 @@
           "materiel": "Tuteurs, liens, masse",
           "apres": [
             "tache-4"
-          ]
+          ],
+          "prix_moyen_ht": 10.0,
+          "unite": "arbre",
+          "commentaire_tarif": "Tuteurage standard d’un arbre, tuteur et liens standards compris."
         },
         {
           "id": "tache-7",
@@ -440,7 +564,10 @@
           "materiel": "Tuyau, arrosoir",
           "apres": [
             "tache-5"
-          ]
+          ],
+          "prix_moyen_ht": 2.0,
+          "unite": "unité",
+          "commentaire_tarif": "Arrosage de plantation et finitions par sujet."
         }
       ]
     },
@@ -456,8 +583,9 @@
           "materiel": "À préciser selon le chantier",
           "apres": [],
           "commentaire": "Prix indicatif pour un abattage courant ; à ajuster selon hauteur, diamètre, accès, démontage et évacuation.",
-          "prix_moyen_ht": 250,
-          "unite": "arbre"
+          "prix_moyen_ht": 250.0,
+          "unite": "arbre",
+          "commentaire_tarif": "Repère indicatif d’abattage courant ; prix à ajuster selon hauteur, diamètre, démontage, accès et évacuation."
         },
         {
           "id": "entretien-elagage",
@@ -467,8 +595,9 @@
           "materiel": "À préciser selon le chantier",
           "apres": [],
           "commentaire": "Prix indicatif pour un élagage courant ; à ajuster selon hauteur, essence, accès et évacuation.",
-          "prix_moyen_ht": 300,
-          "unite": "arbre"
+          "prix_moyen_ht": 300.0,
+          "unite": "arbre",
+          "commentaire_tarif": "Repère indicatif d’élagage courant ; prix à ajuster selon hauteur, essence, accès et évacuation."
         },
         {
           "id": "entretien-taille",
@@ -478,8 +607,9 @@
           "materiel": "À préciser selon le chantier",
           "apres": [],
           "commentaire": "Prix indicatif pour une taille de haie courante ; à ajuster selon hauteur, largeur et densité.",
-          "prix_moyen_ht": 11,
-          "unite": "ml"
+          "prix_moyen_ht": 11.0,
+          "unite": "ml",
+          "commentaire_tarif": "Taille de haie courante facturée au mètre linéaire ; quantité en mètres linéaires."
         },
         {
           "id": "entretien-debroussaillage",
@@ -489,8 +619,9 @@
           "materiel": "À préciser selon le chantier",
           "apres": [],
           "commentaire": "Prix indicatif pour un terrain accessible ; à ajuster selon densité, pente et évacuation.",
-          "prix_moyen_ht": 1,
-          "unite": "m²"
+          "prix_moyen_ht": 1.0,
+          "unite": "m²",
+          "commentaire_tarif": "Débroussaillage d’un terrain accessible ; densité, pente et évacuation peuvent modifier le tarif."
         },
         {
           "id": "entretien-nettoyage",
@@ -500,8 +631,9 @@
           "materiel": "À préciser selon le chantier",
           "apres": [],
           "commentaire": "Prix indicatif pour le ramassage et l’évacuation de déchets verts ; à ajuster selon le volume et le type de déchets.",
-          "prix_moyen_ht": 30,
-          "unite": "m³"
+          "prix_moyen_ht": 30.0,
+          "unite": "m³",
+          "commentaire_tarif": "Ramassage et évacuation des déchets verts au mètre cube ; volume réel à mesurer."
         }
       ]
     }

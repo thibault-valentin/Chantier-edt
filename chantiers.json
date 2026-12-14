@@ -1,0 +1,128 @@
+        {
+          "id": "tache-3",
+          "nom": "Scellement des poteaux",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Bétonnière, béton, niveau",
+          "apres": [
+            "tache-2"
+          ]
+        },
+        {
+          "id": "tache-4",
+          "nom": "Temps de prise du béton",
+          "duree_jours": "Variable",
+          "effectif": 0,
+          "materiel": "Aucun",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-5",
+          "nom": "Installation des panneaux rigides",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Pince, clés, niveau",
+          "apres": [
+            "tache-4"
+          ]
+        },
+        {
+          "id": "tache-6",
+          "nom": "Pose des accessoires et finitions",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Visserie, outils manuels",
+          "apres": [
+            "tache-5"
+          ]
+        },
+        {
+          "id": "tache-7",
+          "nom": "Nettoyage du chantier",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Balai, brouette",
+          "apres": [
+            "tache-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plantation-arbres-arbustes",
+      "nom": "Plantation d'arbres et d'arbustes",
+      "taches": [
+        {
+          "id": "tache-1",
+          "nom": "Implantation des plantations",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Cordeau, piquets, mètre",
+          "apres": []
+        },
+        {
+          "id": "tache-2",
+          "nom": "Préparation des fosses",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Mini-pelle, pelle",
+          "apres": [
+            "tache-1"
+          ]
+        },
+        {
+          "id": "tache-3",
+          "nom": "Amendement de la terre",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Compost, pelle",
+          "apres": [
+            "tache-2"
+          ]
+        },
+        {
+          "id": "tache-4",
+          "nom": "Mise en place des arbres",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Mini-pelle, sangles",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-5",
+          "nom": "Plantation des arbustes",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Pelle, transplantoir",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-6",
+          "nom": "Mise en place du tuteurage",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Tuteurs, liens, masse",
+          "apres": [
+            "tache-4"
+          ]
+        },
+        {
+          "id": "tache-7",
+          "nom": "Arrosage et finitions",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Tuyau, arrosoir",
+          "apres": [
+            "tache-5"
+          ]
+        }
+      ]
+    }
+  ]
+}

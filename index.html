@@ -66,6 +66,14 @@
     .compact-field { display: flex; flex-direction: column; gap: 4px; }
     .compact-field label { font-size: 10px; color: var(--muted); }
     .compact-field input { padding: 8px 7px !important; font-size: 12px; }
+    .task-edit { grid-template-columns: 90px 78px 105px 92px; }
+    .quote-field { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+    .quote-field input { width: 100%; }
+    .quote-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .action-btn { border: 0; color: white; background: var(--green-2); padding: 10px 13px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .action-btn.secondary { color: var(--green); background: var(--green-soft); border: 1px solid var(--line); }
+    .quote-help { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 8px 0 0; }
+    #quote-print { display: none; }
     .subtasks { margin: 11px 0 0 33px; padding: 9px 12px; background: #f7f9f7; border-radius: 9px; }
     .subtask { display: flex; justify-content: space-between; gap: 12px; color: #536159; font-size: 12px; padding: 3px 0; }
     .subtask strong { color: #34443a; white-space: nowrap; font-weight: 650; }
@@ -101,7 +109,7 @@
       .tasks { padding-left: 15px; padding-right: 15px; }
       .summary { padding-left: 15px; padding-right: 15px; }
       .task-top { grid-template-columns: 21px minmax(0,1fr); }
-      .task-edit { grid-column: 2; grid-template-columns: minmax(0,1fr) minmax(0,1fr); margin-top: 8px; }
+      .task-edit { grid-column: 2; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 8px; }
       .subtasks, .comment { margin-left: 31px; }
       .summary-card strong { font-size: 20px; }
     }
@@ -114,6 +122,16 @@
       .panel { box-shadow: none; margin-bottom: 12px; break-inside: avoid; }
       .panel-body input, .toolbar select { border: 0; padding-left: 0; }
       .task { break-inside: avoid; }
+      body.print-quote * { visibility: hidden !important; }
+      body.print-quote #quote-print, body.print-quote #quote-print * { visibility: visible !important; }
+      body.print-quote #quote-print { display: block !important; position: absolute; inset: 0; width: 100%; padding: 12mm; color: #1d2923; background: white; }
+      body.print-quote #quote-print h2 { margin: 0 0 6px; color: #244b3b; }
+      body.print-quote #quote-print table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 11px; }
+      body.print-quote #quote-print th, body.print-quote #quote-print td { border: 1px solid #dce4de; padding: 8px; text-align: left; }
+      body.print-quote #quote-print th { background: #eaf1ec !important; print-color-adjust: exact; }
+      body.print-quote #quote-print .quote-totals { width: 280px; margin: 18px 0 0 auto; }
+      body.print-quote #quote-print .quote-totals div { display: flex; justify-content: space-between; padding: 5px 0; }
+      body.print-quote #quote-print .quote-grand { font-size: 16px; font-weight: 800; border-top: 2px solid #244b3b; margin-top: 5px; padding-top: 9px !important; }
     }
   </style>
 </head>
@@ -174,6 +192,19 @@
             <label for="client-contact">Contact client</label>
             <input id="client-contact" type="text" placeholder="Téléphone ou e-mail">
           </div>
+          <div class="section-label">Devis</div>
+          <div class="field">
+            <label for="quote-date">Date du devis</label>
+            <input id="quote-date" type="date">
+          </div>
+          <div class="field">
+            <label for="quote-tva">TVA (%)</label>
+            <input id="quote-tva" type="number" min="0" max="100" step="0.1" value="20">
+          </div>
+          <p class="quote-help">Renseignez un prix unitaire HT et une quantité pour chaque prestation à inclure dans le devis. Les montants ne sont pas préremplis.</p>
+          <div class="quote-actions">
+            <button class="action-btn" type="button" id="generate-quote">Générer / imprimer le devis PDF</button>
+          </div>
         </div>
       </aside>
 
@@ -201,6 +232,7 @@
         </div>
       </section>
     </div>
+    <section id="quote-print" aria-label="Devis imprimable"></section>
     <p class="footer-note">Les durées et les effectifs proviennent du fichier de données du projet. Pensez à vérifier les informations avant validation.</p>
   </main>
 
@@ -211,7 +243,8 @@
       chantiers: [],
       currentId: null,
       edits: Object.create(null),
-      selected: Object.create(null)
+      selected: Object.create(null),
+      quoteLines: Object.create(null)
     };
 
     const byId = (id) => document.getElementById(id);
@@ -233,6 +266,15 @@
 
     function getTaskKey(work, task) {
       return `${work.id}::${task.id}`;
+    }
+
+    function getQuoteLine(work, task) {
+      const key = getTaskKey(work, task);
+      return state.quoteLines[key] || { quantite: 1, prix_unitaire_ht: "" };
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value);
     }
 
     function getTaskEdit(work, task) {
@@ -331,6 +373,16 @@
                        data-task="${escapeHtml(task.id)}" value="${escapeHtml(edit.effectif)}"
                        aria-label="Effectif pour ${escapeHtml(task.nom)}">
               </div>
+              <div class="compact-field">
+                <label>Quantité devis</label>
+                <input type="number" min="0" step="0.01" data-quote-field="quantite" data-task="${escapeHtml(task.id)}"
+                       value="${escapeHtml(getQuoteLine(work, task).quantite)}" aria-label="Quantité pour ${escapeHtml(task.nom)}">
+              </div>
+              <div class="compact-field">
+                <label>Prix unitaire HT (€)</label>
+                <input type="number" min="0" step="0.01" data-quote-field="prix_unitaire_ht" data-task="${escapeHtml(task.id)}"
+                       value="${escapeHtml(getQuoteLine(work, task).prix_unitaire_ht)}" placeholder="À saisir" aria-label="Prix unitaire HT pour ${escapeHtml(task.nom)}">
+              </div>
             </div>
           </div>
           ${subtasks}
@@ -374,6 +426,20 @@
       if (!task) return;
       const key = getTaskKey(work, task);
 
+      if (target.dataset.quoteField) {
+        const field = target.dataset.quoteField;
+        const value = target.value === "" ? "" : Number(target.value);
+        if (value !== "" && (!Number.isFinite(value) || value < 0)) {
+          target.setCustomValidity("Saisissez une valeur positive ou nulle.");
+          target.reportValidity();
+          return;
+        }
+        target.setCustomValidity("");
+        const current = getQuoteLine(work, task);
+        state.quoteLines[key] = { ...current, [field]: value };
+        return;
+      }
+
       if (target.dataset.action === "toggle") {
         state.selected[key] = target.checked;
         const card = target.closest("[data-task-card]");
@@ -411,6 +477,50 @@
       }
       state.edits[key] = next;
       updateSummary();
+    }
+
+
+    function generateQuote() {
+      const work = getCurrentWork();
+      if (!work) return;
+      const lines = work.taches.filter((task) => {
+        const key = getTaskKey(work, task);
+        const line = getQuoteLine(work, task);
+        return state.selected[key] !== false && line.prix_unitaire_ht !== "" && Number(line.quantite) > 0;
+      }).map((task) => {
+        const line = getQuoteLine(work, task);
+        const quantity = Number(line.quantite);
+        const unit = Number(line.prix_unitaire_ht);
+        return { nom: task.nom, quantite: quantity, unite: "unité", prix: unit, total: quantity * unit };
+      });
+      if (!lines.length) {
+        alert("Aucune prestation chiffrée. Cochez les prestations à inclure puis renseignez leur quantité et leur prix unitaire HT.");
+        return;
+      }
+      const subtotal = lines.reduce((sum, line) => sum + line.total, 0);
+      const tvaRate = Number(byId("quote-tva").value || 0);
+      if (!Number.isFinite(tvaRate) || tvaRate < 0 || tvaRate > 100) {
+        alert("Saisissez un taux de TVA compris entre 0 et 100 %.");
+        return;
+      }
+      const tva = subtotal * tvaRate / 100;
+      const dateValue = byId("quote-date").value;
+      const dateText = dateValue ? new Date(`${dateValue}T12:00:00`).toLocaleDateString("fr-FR") : new Date().toLocaleDateString("fr-FR");
+      const company = byId("company-name").value.trim();
+      const client = byId("client-name").value.trim();
+      const rows = lines.map((line) => `<tr><td>${escapeHtml(line.nom)}</td><td>${escapeHtml(line.quantite)}</td><td>${money(line.prix)}</td><td>${money(line.total)}</td></tr>`).join("");
+      byId("quote-print").innerHTML = `
+        <h2>DEVIS</h2>
+        <p><strong>${escapeHtml(company || "Entreprise")}</strong><br>${escapeHtml(byId("company-contact").value)}<br>${escapeHtml(byId("company-phone").value)}</p>
+        <p><strong>Client :</strong> ${escapeHtml(client || "À compléter")}<br><strong>Adresse du chantier :</strong> ${escapeHtml(byId("client-address").value)}<br><strong>Contact :</strong> ${escapeHtml(byId("client-contact").value)}</p>
+        <p><strong>Date :</strong> ${escapeHtml(dateText)}<br><strong>Objet :</strong> ${escapeHtml(work.nom)}</p>
+        <table><thead><tr><th>Prestation</th><th>Quantité</th><th>Prix unitaire HT</th><th>Total HT</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="quote-totals"><div><span>Total HT</span><strong>${money(subtotal)}</strong></div><div><span>TVA (${escapeHtml(tvaRate)} %)</span><strong>${money(tva)}</strong></div><div class="quote-grand"><span>Total TTC</span><strong>${money(subtotal + tva)}</strong></div></div>
+        <p style="margin-top:32px;font-size:10px;color:#68756e">Devis établi sur la base des prestations et quantités renseignées. À vérifier et compléter avant acceptation.</p>
+        <p style="margin-top:38px">Bon pour accord, date et signature du client :</p>`;
+      document.body.classList.add("print-quote");
+      window.print();
+      document.body.classList.remove("print-quote");
     }
 
     function parseJsonError(error) {
@@ -469,6 +579,8 @@
       renderTasks();
     });
     byId("task-area").addEventListener("change", handleTaskChange);
+    byId("generate-quote").addEventListener("click", generateQuote);
+    byId("quote-date").value = new Date().toISOString().slice(0, 10);
     loadData();
   </script>
 </body>

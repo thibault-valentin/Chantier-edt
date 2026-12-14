@@ -443,6 +443,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chantier-entretien",
+      "nom": "Chantier – Entretien",
+      "taches": [
+        {
+          "id": "entretien-abattage",
+          "nom": "Abattage",
+          "duree_jours": "À définir",
+          "effectif": 0,
+          "materiel": "À préciser selon le chantier",
+          "apres": [],
+          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+        },
+        {
+          "id": "entretien-elagage",
+          "nom": "Élagage",
+          "duree_jours": "À définir",
+          "effectif": 0,
+          "materiel": "À préciser selon le chantier",
+          "apres": [],
+          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+        },
+        {
+          "id": "entretien-taille",
+          "nom": "Taille",
+          "duree_jours": "À définir",
+          "effectif": 0,
+          "materiel": "À préciser selon le chantier",
+          "apres": [],
+          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+        },
+        {
+          "id": "entretien-debroussaillage",
+          "nom": "Débroussaillage",
+          "duree_jours": "À définir",
+          "effectif": 0,
+          "materiel": "À préciser selon le chantier",
+          "apres": [],
+          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+        },
+        {
+          "id": "entretien-nettoyage",
+          "nom": "Nettoyage",
+          "duree_jours": "À définir",
+          "effectif": 0,
+          "materiel": "À préciser selon le chantier",
+          "apres": [],
+          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+        }
+      ]
     }
   ]
 }

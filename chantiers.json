@@ -1,3 +1,323 @@
+{
+  "chantiers": [
+    {
+      "id": "creation-massif-paysager",
+      "nom": "Création d'un massif paysager",
+      "taches": [
+        {
+          "id": "tache-1",
+          "nom": "Préparation et nettoyage du terrain",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Débroussailleuse, râteau, brouette",
+          "apres": []
+        },
+        {
+          "id": "tache-2",
+          "nom": "Désherbage et préparation du sol",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Binette, bêche, motoculteur",
+          "apres": [
+            "tache-1"
+          ]
+        },
+        {
+          "id": "tache-3",
+          "nom": "Amendement et travail du sol",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Compost, pelle, râteau",
+          "apres": [
+            "tache-2"
+          ]
+        },
+        {
+          "id": "tache-4",
+          "nom": "Implantation des végétaux",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Cordeau, piquets, mètre",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-5",
+          "nom": "Plantation des végétaux",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Pelle, transplantoir, arrosoir",
+          "apres": [
+            "tache-4"
+          ]
+        },
+        {
+          "id": "tache-6",
+          "nom": "Mise en place du paillage",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "BRF, brouette, râteau",
+          "apres": [
+            "tache-5"
+          ]
+        },
+        {
+          "id": "tache-7",
+          "nom": "Arrosage et nettoyage final",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Tuyau, balai",
+          "apres": [
+            "tache-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creation-pelouse-semis",
+      "nom": "Création d'une pelouse par semis",
+      "taches": [
+        {
+          "id": "tache-1",
+          "nom": "Nettoyage du terrain",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Râteau, brouette",
+          "apres": []
+        },
+        {
+          "id": "tache-2",
+          "nom": "Préparation et nivellement du sol",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Motoculteur, râteau, pelle",
+          "apres": [
+            "tache-1"
+          ]
+        },
+        {
+          "id": "tache-3",
+          "nom": "Apport de terre végétale",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Mini-pelle, brouette",
+          "apres": [
+            "tache-2"
+          ]
+        },
+        {
+          "id": "tache-4",
+          "nom": "Affinage du terrain",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Râteau, rouleau",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-5",
+          "nom": "Semis du gazon",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Semences, épandeur",
+          "apres": [
+            "tache-4"
+          ]
+        },
+        {
+          "id": "tache-6",
+          "nom": "Roulage",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Rouleau à gazon",
+          "apres": [
+            "tache-5"
+          ]
+        },
+        {
+          "id": "tache-7",
+          "nom": "Arrosage et nettoyage",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Tuyau d'arrosage",
+          "apres": [
+            "tache-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creation-terrasse-bois",
+      "nom": "Création d'une terrasse en bois",
+      "taches": [
+        {
+          "id": "tache-1",
+          "nom": "Implantation de la terrasse",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Mètre, cordeau, piquets",
+          "apres": []
+        },
+        {
+          "id": "tache-2",
+          "nom": "Préparation du terrain",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Pelle, râteau, plaque vibrante",
+          "apres": [
+            "tache-1"
+          ]
+        },
+        {
+          "id": "tache-3",
+          "nom": "Mise en place des plots",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Niveau, béton, pelle",
+          "apres": [
+            "tache-2"
+          ]
+        },
+        {
+          "id": "tache-4",
+          "nom": "Installation des lambourdes",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Visseuse, niveau, scie",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-5",
+          "nom": "Pose des lames de terrasse",
+          "duree_jours": 1.5,
+          "effectif": 2,
+          "materiel": "Visseuse, scie circulaire",
+          "apres": [
+            "tache-4"
+          ]
+        },
+        {
+          "id": "tache-6",
+          "nom": "Finitions et nettoyage",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Scie, visseuse, balai",
+          "apres": [
+            "tache-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creation-allee-paves",
+      "nom": "Création d'une allée en pavés",
+      "taches": [
+        {
+          "id": "tache-1",
+          "nom": "Implantation de l'allée",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Cordeau, piquets, mètre",
+          "apres": []
+        },
+        {
+          "id": "tache-2",
+          "nom": "Décaissement du terrain",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Mini-pelle, pelle",
+          "apres": [
+            "tache-1"
+          ]
+        },
+        {
+          "id": "tache-3",
+          "nom": "Évacuation des déblais",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Brouette, camion",
+          "apres": [
+            "tache-2"
+          ]
+        },
+        {
+          "id": "tache-4",
+          "nom": "Mise en place du géotextile",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Cutter, agrafes",
+          "apres": [
+            "tache-3"
+          ]
+        },
+        {
+          "id": "tache-5",
+          "nom": "Réalisation de la fondation",
+          "duree_jours": 1,
+          "effectif": 2,
+          "materiel": "Grave, plaque vibrante, râteau",
+          "apres": [
+            "tache-4"
+          ]
+        },
+        {
+          "id": "tache-6",
+          "nom": "Mise en place du lit de pose",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Sable, règle, niveau",
+          "apres": [
+            "tache-5"
+          ]
+        },
+        {
+          "id": "tache-7",
+          "nom": "Pose des pavés",
+          "duree_jours": 1.5,
+          "effectif": 2,
+          "materiel": "Maillet, disqueuse, niveau",
+          "apres": [
+            "tache-6"
+          ]
+        },
+        {
+          "id": "tache-8",
+          "nom": "Réalisation des joints et nettoyage",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Sable à joints, balai",
+          "apres": [
+            "tache-7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pose-cloture-rigide",
+      "nom": "Pose d'une clôture rigide",
+      "taches": [
+        {
+          "id": "tache-1",
+          "nom": "Implantation de la clôture",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Cordeau, mètre, piquets",
+          "apres": []
+        },
+        {
+          "id": "tache-2",
+          "nom": "Réalisation des trous",
+          "duree_jours": 0.5,
+          "effectif": 2,
+          "materiel": "Tarière, pelle",
+          "apres": [
+            "tache-1"
+          ]
+        },
         {
           "id": "tache-3",
           "nom": "Scellement des poteaux",

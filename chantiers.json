@@ -455,7 +455,9 @@
           "effectif": 0,
           "materiel": "À préciser selon le chantier",
           "apres": [],
-          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+          "commentaire": "Prix indicatif pour un abattage courant ; à ajuster selon hauteur, diamètre, accès, démontage et évacuation.",
+          "prix_moyen_ht": 250,
+          "unite": "arbre"
         },
         {
           "id": "entretien-elagage",
@@ -464,7 +466,9 @@
           "effectif": 0,
           "materiel": "À préciser selon le chantier",
           "apres": [],
-          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+          "commentaire": "Prix indicatif pour un élagage courant ; à ajuster selon hauteur, essence, accès et évacuation.",
+          "prix_moyen_ht": 300,
+          "unite": "arbre"
         },
         {
           "id": "entretien-taille",
@@ -473,7 +477,9 @@
           "effectif": 0,
           "materiel": "À préciser selon le chantier",
           "apres": [],
-          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+          "commentaire": "Prix indicatif pour une taille de haie courante ; à ajuster selon hauteur, largeur et densité.",
+          "prix_moyen_ht": 11,
+          "unite": "ml"
         },
         {
           "id": "entretien-debroussaillage",
@@ -482,7 +488,9 @@
           "effectif": 0,
           "materiel": "À préciser selon le chantier",
           "apres": [],
-          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+          "commentaire": "Prix indicatif pour un terrain accessible ; à ajuster selon densité, pente et évacuation.",
+          "prix_moyen_ht": 1,
+          "unite": "m²"
         },
         {
           "id": "entretien-nettoyage",
@@ -491,7 +499,9 @@
           "effectif": 0,
           "materiel": "À préciser selon le chantier",
           "apres": [],
-          "commentaire": "Prestation à préciser et à chiffrer selon le site, les volumes et les contraintes."
+          "commentaire": "Prix indicatif pour le ramassage et l’évacuation de déchets verts ; à ajuster selon le volume et le type de déchets.",
+          "prix_moyen_ht": 30,
+          "unite": "m³"
         }
       ]
     }

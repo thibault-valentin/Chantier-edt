@@ -270,7 +270,10 @@
 
     function getQuoteLine(work, task) {
       const key = getTaskKey(work, task);
-      return state.quoteLines[key] || { quantite: 1, prix_unitaire_ht: "" };
+      return state.quoteLines[key] || {
+        quantite: 1,
+        prix_unitaire_ht: task.prix_moyen_ht ?? ""
+      };
     }
 
     function money(value) {
@@ -382,6 +385,7 @@
                 <label>Prix unitaire HT (€)</label>
                 <input type="number" min="0" step="0.01" data-quote-field="prix_unitaire_ht" data-task="${escapeHtml(task.id)}"
                        value="${escapeHtml(getQuoteLine(work, task).prix_unitaire_ht)}" placeholder="À saisir" aria-label="Prix unitaire HT pour ${escapeHtml(task.nom)}">
+                ${task.prix_moyen_ht !== undefined ? `<small class="quote-help">Prix moyen indicatif : ${money(Number(task.prix_moyen_ht))} HT / ${escapeHtml(task.unite || "unité")}</small>` : ""}
               </div>
             </div>
           </div>
@@ -491,7 +495,7 @@
         const line = getQuoteLine(work, task);
         const quantity = Number(line.quantite);
         const unit = Number(line.prix_unitaire_ht);
-        return { nom: task.nom, quantite: quantity, unite: "unité", prix: unit, total: quantity * unit };
+        return { nom: task.nom, quantite: quantity, unite: task.unite || "unité", prix: unit, total: quantity * unit };
       });
       if (!lines.length) {
         alert("Aucune prestation chiffrée. Cochez les prestations à inclure puis renseignez leur quantité et leur prix unitaire HT.");
@@ -508,13 +512,13 @@
       const dateText = dateValue ? new Date(`${dateValue}T12:00:00`).toLocaleDateString("fr-FR") : new Date().toLocaleDateString("fr-FR");
       const company = byId("company-name").value.trim();
       const client = byId("client-name").value.trim();
-      const rows = lines.map((line) => `<tr><td>${escapeHtml(line.nom)}</td><td>${escapeHtml(line.quantite)}</td><td>${money(line.prix)}</td><td>${money(line.total)}</td></tr>`).join("");
+      const rows = lines.map((line) => `<tr><td>${escapeHtml(line.nom)}</td><td>${escapeHtml(line.quantite)}</td><td>${escapeHtml(line.unite)}</td><td>${money(line.prix)}</td><td>${money(line.total)}</td></tr>`).join("");
       byId("quote-print").innerHTML = `
         <h2>DEVIS</h2>
         <p><strong>${escapeHtml(company || "Entreprise")}</strong><br>${escapeHtml(byId("company-contact").value)}<br>${escapeHtml(byId("company-phone").value)}</p>
         <p><strong>Client :</strong> ${escapeHtml(client || "À compléter")}<br><strong>Adresse du chantier :</strong> ${escapeHtml(byId("client-address").value)}<br><strong>Contact :</strong> ${escapeHtml(byId("client-contact").value)}</p>
         <p><strong>Date :</strong> ${escapeHtml(dateText)}<br><strong>Objet :</strong> ${escapeHtml(work.nom)}</p>
-        <table><thead><tr><th>Prestation</th><th>Quantité</th><th>Prix unitaire HT</th><th>Total HT</th></tr></thead><tbody>${rows}</tbody></table>
+        <table><thead><tr><th>Prestation</th><th>Quantité</th><th>Unité</th><th>Prix unitaire HT</th><th>Total HT</th></tr></thead><tbody>${rows}</tbody></table>
         <div class="quote-totals"><div><span>Total HT</span><strong>${money(subtotal)}</strong></div><div><span>TVA (${escapeHtml(tvaRate)} %)</span><strong>${money(tva)}</strong></div><div class="quote-grand"><span>Total TTC</span><strong>${money(subtotal + tva)}</strong></div></div>
         <p style="margin-top:32px;font-size:10px;color:#68756e">Devis établi sur la base des prestations et quantités renseignées. À vérifier et compléter avant acceptation.</p>
         <p style="margin-top:38px">Bon pour accord, date et signature du client :</p>`;
